@@ -69,6 +69,18 @@ public class Aliens {
 	}
 
 
+	public void imprimir() {
+		
+		System.out.println("Tamaño: " + tamanio);
+		System.out.println("Color: " + color);
+		System.out.println("Numero de Ojos: " + numeroOjos);
+		System.out.println("Numero de Brazos: " + numeroBrazos);
+		System.out.println("Numero de Pies: " + numeroPies);
+		System.out.println("Precio de las Extremidades: " + precioExtremidad);
+		System.out.println("Precio de los Ojos: " + precioOjo);
+		System.out.println("Preciode el Cuerpo: " + precioCuerpo);
+		
+	}
 	
 	
 	
