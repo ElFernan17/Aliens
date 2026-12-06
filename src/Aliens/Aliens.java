@@ -11,8 +11,8 @@ public class Aliens {
 	private double precioOjo;
 	private double precioCuerpo;
 	
-	private double precioTotal;
-
+	private double precioTotal = 0;
+	
 	public Aliens(int tamanio, String color) {
 
 		this.color = color;
@@ -68,6 +68,11 @@ public class Aliens {
 	public double getPrecioCuerpo() {
 		return precioCuerpo;
 	}
+	
+	public double getPrecioTotal() {
+		return precioTotal;
+	}
+
 
 	public void imprimir() {
 
@@ -78,7 +83,8 @@ public class Aliens {
 		System.out.println("Numero de Pies: " + numeroPies);
 		System.out.println("Precio de las Extremidades: " + precioExtremidad);
 		System.out.println("Precio de los Ojos: " + precioOjo);
-		System.out.println("Preciode el Cuerpo: " + precioCuerpo);
+		System.out.println("Precio del Cuerpo: " + precioCuerpo);
+		System.out.println("Precio Total: " + precioTotal);
 
 	}
 
@@ -87,6 +93,7 @@ public class Aliens {
 		if (numeroBrazos + this.numeroPies + this.numeroBrazos <= 10) {
 
 			this.numeroBrazos = this.numeroBrazos + numeroBrazos;
+			calcularPrecioTotal();
 			return true;
 
 		} else {
@@ -101,6 +108,7 @@ public class Aliens {
 		if (numeroPies + this.numeroBrazos + this.numeroPies <= 10) {
 
 			this.numeroPies = this.numeroPies + numeroPies;
+			calcularPrecioTotal();
 			return true;
 
 		} else {
@@ -138,7 +146,7 @@ public class Aliens {
 		} else if (numeroOjos <= maximoOjos) {
 			
 			this.numeroOjos = numeroOjos;
-			
+			calcularPrecioTotal();
 			return true;
 			
 		} else {
@@ -146,6 +154,21 @@ public class Aliens {
 			return false;
 			
 		}
+		
+		
+	}
+	
+	public void calcularPrecioTotal() {
+		
+		double precioTotal = 0;
+		
+		precioTotal = precioTotal + precioCuerpo;
+		
+		precioTotal = precioTotal + precioExtremidad * (numeroBrazos + numeroPies);
+		
+		precioTotal = precioTotal + (precioOjo * numeroOjos);
+		
+		this.precioTotal = precioTotal;
 		
 	}
 	
